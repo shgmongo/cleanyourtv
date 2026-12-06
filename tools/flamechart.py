@@ -127,7 +127,7 @@ def median_run(paths, package, open_trace):
 
 def colour(name):
     """A warm, muted colour per slice name, numbers ignored, so the same work looks the same in both panels."""
-    h = int(hashlib.md5(re.sub(r"\d+", "", name).encode()).hexdigest()[:6], 16) / 0xFFFFFF
+    h = int(hashlib.md5(re.sub(r"\d+", "", name).encode()).hexdigest()[:6], 16) / 0xFFFFFF  # nosec B324
     r, g, b = colorsys.hls_to_rgb(0.08 + 0.12 * h, 0.72, 0.55)
     return int(r * 255), int(g * 255), int(b * 255)
 

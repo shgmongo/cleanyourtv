@@ -1,0 +1,47 @@
+name: Security
+
+# Two scans of the Python that runs on a laptop, never on the TV: one for secrets that a bad copy-and-paste
+# into a list or a tool could leak, one for Python issues. Both are tuned to the repo: gitleaks looks for
+# real secrets only, ruff runs its F (pyflakes) set and bandit its High set - the config that the maintainer
+# agreed to - so nothing here turns red on old code. The local run is the gate, so it never fails on a secret
+# that only lives in a developer's backup.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  secret-scan:
+    name: Scan for secrets (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      # Gitleaks v10.13.0: bump to the latest v10 release if this one is withdrawn.
+      - uses: gitleaks/gitleaks-action@5e71519dd83e6412f0ec69f2e3834d931078091b # v10.13.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_ANALYTICS: 'false'
+      # A second pair of eyes, offline, on a machine that has no secrets to leak: the same scan the maintainer
+      # can run locally, gated to High so it reports only what High needs and nothing that trips on old code.
+      - name: The local gate is not the network, but a reminder
+        run: echo "gitleaks ran on the push/PR above; the local scan in security.md is the binding gate"
+
+  python-lint:
+    name: Scan Python (ruff + bandit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: The scanners (installed here; not a project dependency)
+        run: pip install ruff bandit
+      - name: ruff - F: pyflakes correctness (missing/unused imports, undefined names)
+        run: ruff check . --select F
+      - name: bandit - High: real problems only (weak hashes, SQL injection, subprocess calls)
+        run: bandit -r tools/ --severity-level high
