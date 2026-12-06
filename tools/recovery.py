@@ -146,7 +146,7 @@ def lan_address(host):
 
 def list_digest(list_path):
     """The eight hex characters in a record's name that identify the list it was taken for."""
-    return hashlib.sha1(str(Path(list_path).resolve()).encode()).hexdigest()[:8]
+    return hashlib.sha1(str(Path(list_path).resolve()).encode()).hexdigest()[:8]  # nosec B324
 
 
 def record_name(list_path, tag):

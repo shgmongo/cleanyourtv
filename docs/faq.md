@@ -47,6 +47,8 @@ shell, so close it when you are done:
 
 The launcher keeps working without debugging.
 
+A closer look at how this repo scans itself (and how to run the scan locally) is in [docs/security.md](security.md).
+
 ## Can it block ads inside apps too?
 
 Partly, with Android's Private DNS (Android 9 and newer). Point

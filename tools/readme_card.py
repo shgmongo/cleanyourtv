@@ -244,7 +244,6 @@ def heading(img, box):
 
 def decorate(card):
     """A dripping stripe along the top, and a few bats at low opacity."""
-    import math
     layer = Image.new("RGBA", card.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(layer)
     # as on the website header and the README banner: a thin stripe, a few thin drips ending in a drop
     for x, drop in ((95, 34), (155, 20), (380, 42), (520, 24), (800, 40), (1100, 28), (1170, 36), (1335, 22),
