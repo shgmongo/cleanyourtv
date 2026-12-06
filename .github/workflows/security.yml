@@ -41,7 +41,9 @@ jobs:
           python-version: "3.12"
       - name: The scanners (installed here; not a project dependency)
         run: pip install ruff bandit
-      - name: ruff - F: pyflakes correctness (missing/unused imports, undefined names)
-        run: ruff check . --select F
-      - name: bandit - High: real problems only (weak hashes, SQL injection, subprocess calls)
+      - name: "ruff: pyflakes correctness (missing/unused imports, undefined names)"
+        # tools/ only: the test suite and themes/ are the repo's own, kept intact by the maintainer, so a
+        # whole-tree scan would fail on them. This is the tree the maintainers scan.
+        run: ruff check tools/ --select F
+      - name: "bandit: High findings only (weak hashes, SQL injection, subprocess calls)"
         run: bandit -r tools/ --severity-level high

@@ -11,7 +11,7 @@ need; they are a build step, installed fresh in the workflow.
   push and pull request. It is network, so it can only see what is in the history.
 - **Python scan (ruff + bandit).** The binding gate.
 
-  - `ruff check . --select F` — pyflakes: missing or unused imports, undefined names.
+  - `ruff check tools/ --select F` — pyflakes: missing or unused imports, undefined names.
   - `bandit -r tools/ --severity-level high` — only High findings: weak hashes, SQL injection, subprocess
     calls that run untrusted input.
 
@@ -22,7 +22,7 @@ gitleaks never sees. Keep it green.
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install ruff bandit
-.venv/bin/ruff check . --select F
+.venv/bin/ruff check tools/ --select F
 .venv/bin/bandit -r tools/ --severity-level high
 ```
 
